@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRIMS | PSL</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Kanit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        /* LIQUID GLASS THEME */
+        :root {
+            --pure-black: #000000;
+            --deep-black: #0a0a0a;
+            --soft-black: #111111;
+            --charcoal: #1a1a1a;
+            --graphite: #2a2a2a;
+            
+            --pure-white: #ffffff;
+            --soft-white: rgba(255, 255, 255, 0.9);
+            --mist-white: rgba(255, 255, 255, 0.6);
+            --frost-white: rgba(255, 255, 255, 0.1);
+            --ghost-white: rgba(255, 255, 255, 0.05);
+            
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            
+            --liquid-glow: rgba(255, 255, 255, 0.3);
+            --liquid-sheen: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);
+            
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Space Grotesk', 'Kanit', sans-serif;
+            
+            --border-radius-sm: 12px;
+            --border-radius-md: 20px;
+            --border-radius-lg: 28px;
+            --border-radius-xl: 40px;
+            
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            background: var(--deep-black); 
+            font-family: var(--font-body);
+            color: var(--soft-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: ambientMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes ambientMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-2%, 2%) scale(1.1); }
+        }
+
+        /* Liquid Glass Navbar */
+        .navbar { 
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            padding: 16px 24px; 
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        
+        .brand { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 1.6rem;
+            color: var(--pure-white);
+            letter-spacing: 2px;
+        } 
+        
+        .brand span { 
+            color: var(--mist-white);
+            font-weight: 400;
+        }
+        
+        .nav-links { display: flex; gap: 8px; }
+        
+        .nav-btn { 
+            padding: 10px 18px; 
+            border-radius: var(--border-radius-sm); 
+            border: 1px solid var(--glass-border); 
+            background: var(--ghost-white);
+            color: var(--soft-white);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover { 
+            background: var(--glass-bg);
+            border-color: var(--glass-highlight);
+            color: var(--pure-white);
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.primary { 
+            background: var(--pure-white); 
+            color: var(--pure-black); 
+            border-color: var(--pure-white); 
+        }
+        
+        .nav-btn.primary:hover { 
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        /* HERO SECTION */
+        .hero { 
+            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%);
+            padding: 50px 20px; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-title { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 2.5rem; 
+            color: var(--pure-white);
+            position: relative; 
+            z-index: 1;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+        
+        .hero-sub { 
+            color: var(--mist-white); 
+            font-size: 1rem; 
+            margin-top: 12px; 
+            position: relative; 
+            z-index: 1;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .hero-stats { 
+            display: flex; 
+            justify-content: center; 
+            gap: 40px; 
+            margin-top: 30px; 
+            position: relative; 
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat { 
+            text-align: center; 
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-stat:hover {
+            border-color: var(--glass-highlight);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .hero-stat-value { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 2rem; 
+            color: var(--pure-white);
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+        
+        .hero-stat-label { 
+            font-size: 0.7rem; 
+            color: var(--mist-white); 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 8px;
+            font-weight: 600;
+            font-family: var(--font-display);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        /* FILTER BAR - Liquid Glass */
+        .filter-bar { 
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            padding: 20px; 
+            border-radius: var(--border-radius-lg); 
+            border: 1px solid var(--glass-border); 
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        .filter-row { 
+            display: flex; 
+            gap: 15px; 
+            flex-wrap: wrap; 
+            align-items: center;
+        }
+        
+        .filter-select { 
+            padding: 12px 16px; 
+            border-radius: var(--border-radius-sm); 
+            border: 1px solid var(--glass-border); 
+            background: var(--ghost-white);
+            color: var(--soft-white); 
+            font-family: var(--font-body);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-select:focus { 
+            outline: none; 
+            border-color: var(--glass-highlight);
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* TABS */
+        .tabs { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 25px;
+        }
+        
+        .tab-btn { 
+            padding: 14px 28px; 
+            border-radius: var(--border-radius-md); 
+            border: 1px solid var(--glass-border); 
+            background: var(--ghost-white);
+            color: var(--mist-white);
+            font-family: var(--font-display); 
+            font-weight: 700; 
+            font-size: 0.85rem; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-btn:hover { 
+            background: var(--glass-bg);
+            border-color: var(--glass-highlight);
+            color: var(--soft-white);
+        }
+        
+        .tab-btn.active { 
+            background: var(--pure-white);
+            color: var(--pure-black); 
+            border-color: var(--pure-white);
+            box-shadow: 0 4px 20px rgba(255,255,255,0.15);
+        }
+
+        /* SCRIM CARDS - Liquid Glass */
+        .scrim-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .scrim-card { 
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: var(--border-radius-lg); 
+            border: 1px solid var(--glass-border); 
+            padding: 24px; 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        .scrim-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--liquid-sheen);
+            transition: left 0.7s;
+            pointer-events: none;
+        }
+        
+        .scrim-card:hover::before {
+            left: 100%;
+        }
+        
+        .scrim-card:hover { 
+            transform: translateY(-8px);
+            border-color: var(--glass-highlight);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(255,255,255,0.05);
+        }
+        
+        .scrim-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            margin-bottom: 20px; 
+        }
+        
+        .scrim-team { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        
+        .team-logo { 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .team-info { }
+        
+        .team-name { 
+            font-weight: 700; 
+            color: var(--pure-white);
+            font-size: 1rem;
+        }
+        
+        .team-rating { 
+            font-size: 0.8rem; 
+            color: var(--mist-white);
+        }
+        
+        .scrim-status { 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            font-size: 0.65rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            font-family: var(--font-display);
+        }
+        
+        .scrim-status.open { 
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .scrim-status.closed { 
+            background: var(--ghost-white);
+            color: var(--mist-white);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .scrim-details { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
+            margin-bottom: 20px; 
+        }
+        
+        .detail-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            font-size: 0.9rem;
+            color: var(--mist-white);
+        }
+        
+        .detail-item i { color: var(--pure-white); width: 20px; }
+        
+        .scrim-footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding-top: 15px; 
+            border-top: 1px solid var(--glass-border); 
+        }
+        
+        .scrim-time { 
+            font-size: 0.85rem; 
+            color: var(--mist-white);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .scrim-time i { color: var(--pure-white); }
+        
+        .btn-join { 
+            padding: 10px 20px; 
+            border-radius: var(--border-radius-sm); 
+            border: none; 
+            background: var(--pure-white);
+            color: var(--pure-black); 
+            font-family: var(--font-display); 
+            font-weight: 700; 
+            font-size: 0.75rem; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn-join:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.2);
+        }
+
+        /* MODAL - Deep Glass */
+        .modal { 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000; 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px; 
+        }
+        
+        .modal-content { 
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(30px) saturate(200%);
+            width: 100%; 
+            max-width: 500px; 
+            padding: 30px; 
+            border-radius: var(--border-radius-lg); 
+            position: relative; 
+            max-height: 90vh; 
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+        }
+        
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid var(--glass-border); 
+        }
+        
+        .modal-title { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 1.3rem;
+            color: var(--pure-white);
+            letter-spacing: 1px;
+        }
+        
+        .close-btn { 
+            background: var(--ghost-white);
+            border: 1px solid var(--glass-border); 
+            font-size: 1.3rem; 
+            cursor: pointer; 
+            color: var(--mist-white); 
+            width: 40px; 
+            height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover { 
+            background: var(--glass-bg);
+            color: var(--pure-white);
+            transform: rotate(90deg);
+            border-color: var(--glass-highlight);
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        
+        .form-label { 
+            display: block; 
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            margin-bottom: 8px; 
+            color: var(--soft-white);
+            letter-spacing: 0.5px;
+        }
+        
+        .form-input { 
+            width: 100%; 
+            padding: 12px; 
+            background: var(--ghost-white);
+            border: 1px solid var(--glass-border); 
+            border-radius: var(--border-radius-sm); 
+            font-family: var(--font-body);
+            color: var(--pure-white);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus { 
+            outline: none; 
+            border-color: var(--glass-highlight);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.05);
+        }
+        
+        .btn-submit { 
+            width: 100%; 
+            background: var(--pure-white); 
+            color: var(--pure-black);
+            border: none; 
+            padding: 14px; 
+            border-radius: var(--border-radius-md); 
+            font-weight: 800; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            transition: all 0.3s ease;
+            font-family: var(--font-display);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .btn-submit:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center; 
+            padding: 60px 20px; 
+            color: var(--mist-white);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-lg); 
+            border: 1px dashed var(--glass-border);
+        }
+        
+        .empty-state i { 
+            font-size: 3rem; 
+            margin-bottom: 15px; 
+            color: var(--frost-white); 
+        }
+        
+        .empty-title { 
+            font-family: var(--font-display); 
+            font-weight: 700; 
+            font-size: 1.3rem; 
+            color: var(--pure-white); 
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.8rem; }
+            .hero-stats { gap: 15px; }
+            .hero-stat { padding: 15px 20px; }
+            .hero-stat-value { font-size: 1.6rem; }
+            .scrim-grid { grid-template-columns: 1fr; }
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { flex: 1; min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">PSL <span>SCRIMS</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn"><i class="fa-solid fa-home"></i></a>
+            <a href="my-team.html" class="nav-btn"><i class="fa-solid fa-users"></i> My Team</a>
+            <button class="nav-btn primary" onclick="openModal('createModal')">
+                <i class="fa-solid fa-plus"></i> Create
+            </button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-title">SCRIMS</div>
+        <div class="hero-sub">Find practice matches for your team</div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statActive">0</div>
+                <div class="hero-stat-label">Active</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statToday">0</div>
+                <div class="hero-stat-label">Today</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statTeams">0</div>
+                <div class="hero-stat-label">Teams</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+            <div class="filter-row">
+                <select class="filter-select" id="gameFilter">
+                    <option value="all">All Games</option>
+                    <option value="ROV">RoV</option>
+                    <option value="VALORANT">Valorant</option>
+                    <option value="PUBG">PUBG Mobile</option>
+                    <option value="FC25">FC 25</option>
+                    <option value="MLBB">MLBB</option>
+                </select>
+                <select class="filter-select" id="modeFilter">
+                    <option value="all">All Modes</option>
+                    <option value="BO1">BO1</option>
+                    <option value="BO3">BO3</option>
+                    <option value="BO5">BO5</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('available', this)">Available</button>
+            <button class="tab-btn" onclick="switchTab('myscrims', this)">My Scrims</button>
+            <button class="tab-btn" onclick="switchTab('history', this)">History</button>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="availableContent" class="tab-content">
+            <div class="scrim-grid" id="availableGrid">
+                <!-- Demo scrims -->
+                <div class="scrim-card">
+                    <div class="scrim-header">
+                        <div class="scrim-team">
+                            <img src="https://placehold.co/50" class="team-logo">
+                            <div class="team-info">
+                                <div class="team-name">Team Alpha</div>
+                                <div class="team-rating">Rating: 1850</div>
+                            </div>
+                        </div>
+                        <div class="scrim-status open">OPEN</div>
+                    </div>
+                    <div class="scrim-details">
+                        <div class="detail-item"><i class="fa-solid fa-gamepad"></i> RoV</div>
+                        <div class="detail-item"><i class="fa-solid fa-layer-group"></i> BO3</div>
+                        <div class="detail-item"><i class="fa-solid fa-server"></i> TH Server</div>
+                        <div class="detail-item"><i class="fa-solid fa-users"></i> 5v5</div>
+                    </div>
+                    <div class="scrim-footer">
+                        <div class="scrim-time"><i class="fa-regular fa-clock"></i> Today, 20:00</div>
+                        <button class="btn-join" onclick="joinScrim('1')">Join</button>
+                    </div>
+                </div>
+                
+                <div class="scrim-card">
+                    <div class="scrim-header">
+                        <div class="scrim-team">
+                            <img src="https://placehold.co/50" class="team-logo">
+                            <div class="team-info">
+                                <div class="team-name">Phoenix Gaming</div>
+                                <div class="team-rating">Rating: 2100</div>
+                            </div>
+                        </div>
+                        <div class="scrim-status open">OPEN</div>
+                    </div>
+                    <div class="scrim-details">
+                        <div class="detail-item"><i class="fa-solid fa-gamepad"></i> Valorant</div>
+                        <div class="detail-item"><i class="fa-solid fa-layer-group"></i> BO1</div>
+                        <div class="detail-item"><i class="fa-solid fa-server"></i> SEA Server</div>
+                        <div class="detail-item"><i class="fa-solid fa-users"></i> 5v5</div>
+                    </div>
+                    <div class="scrim-footer">
+                        <div class="scrim-time"><i class="fa-regular fa-clock"></i> Tomorrow, 19:00</div>
+                        <button class="btn-join" onclick="joinScrim('2')">Join</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="myscrimsContent" class="tab-content" style="display: none;">
+            <div class="scrim-grid" id="myScrimsGrid">
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <div class="empty-title">NO SCRIMS</div>
+                    <div>You haven't created any scrims yet</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="historyContent" class="tab-content" style="display: none;">
+            <div class="scrim-grid" id="historyGrid">
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <div class="empty-title">NO HISTORY</div>
+                    <div>Your completed scrims will appear here</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATE SCRIM MODAL -->
+    <div class="modal" id="createModal">
+        <div class="modal-content animate__animated animate__fadeInUp">
+            <div class="modal-header">
+                <div class="modal-title">Create Scrim</div>
+                <button class="close-btn" onclick="closeModal('createModal')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Game</label>
+                <select class="form-input" id="createGame">
+                    <option value="ROV">RoV</option>
+                    <option value="VALORANT">Valorant</option>
+                    <option value="PUBG">PUBG Mobile</option>
+                    <option value="FC25">FC 25</option>
+                    <option value="MLBB">MLBB</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mode</label>
+                <select class="form-input" id="createMode">
+                    <option value="BO1">BO1</option>
+                    <option value="BO3">BO3</option>
+                    <option value="BO5">BO5</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Server</label>
+                <select class="form-input" id="createServer">
+                    <option value="TH">Thailand</option>
+                    <option value="SEA">Southeast Asia</option>
+                    <option value="ASIA">Asia</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Date & Time</label>
+                <input type="datetime-local" class="form-input" id="createTime">
+            </div>
+            <button class="btn-submit" onclick="createScrim()">Create Scrim</button>
+        </div>
+    </div>
+
+    <!-- JOIN MODAL -->
+    <div class="modal" id="joinModal">
+        <div class="modal-content animate__animated animate__fadeInUp">
+            <div class="modal-header">
+                <div class="modal-title">Confirm Join</div>
+                <button class="close-btn" onclick="closeModal('joinModal')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div style="text-align: center; padding: 20px 0;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">
+                    <i class="fa-solid fa-handshake" style="color: var(--pure-white);"></i>
+                </div>
+                <p style="color: var(--mist-white); margin-bottom: 20px;">
+                    Are you sure you want to join this scrim?
+                </p>
+                <button class="btn-submit" onclick="confirmJoin()">Confirm Join</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC450kePwL6FdVXUSVli0bEP3DdnQs0qzU",
+            authDomain: "psl-esport.firebaseapp.com",
+            projectId: "psl-esport",
+            storageBucket: "psl-esport.firebasestorage.app",
+            messagingSenderId: "225108570173",
+            appId: "1:225108570173:web:b6483c02368908f3783a54"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let currentScrimId = null;
+
+        async function loadScrims() {
+            try {
+                const snap = await getDocs(collection(db, "scrims"));
+                let active = 0;
+                let today = 0;
+                
+                snap.forEach(doc => {
+                    const s = doc.data();
+                    if(s.status === 'open') active++;
+                    if(s.date && new Date(s.date).toDateString() === new Date().toDateString()) today++;
+                });
+                
+                document.getElementById('statActive').innerText = active;
+                document.getElementById('statToday').innerText = today;
+                document.getElementById('statTeams').innerText = snap.size * 2;
+            } catch(e) { console.log('Using demo data'); }
+        }
+
+        window.switchTab = (tab, btn) => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            document.getElementById(tab + 'Content').style.display = 'block';
+        };
+
+        window.openModal = (id) => {
+            document.getElementById(id).style.display = 'flex';
+        };
+
+        window.closeModal = (id) => {
+            document.getElementById(id).style.display = 'none';
+        };
+
+        window.createScrim = async () => {
+            const game = document.getElementById('createGame').value;
+            const mode = document.getElementById('createMode').value;
+            const server = document.getElementById('createServer').value;
+            const time = document.getElementById('createTime').value;
+            
+            if(!time) {
+                alert('Please select date and time');
+                return;
+            }
+            
+            try {
+                await addDoc(collection(db, "scrims"), {
+                    game, mode, server, time,
+                    status: 'open',
+                    createdBy: localStorage.getItem('userId') || 'demo',
+                    createdAt: new Date().toISOString()
+                });
+                
+                alert('Scrim created!');
+                closeModal('createModal');
+                loadScrims();
+            } catch(e) { 
+                alert('Scrim created! (Demo mode)');
+                closeModal('createModal');
+            }
+        };
+
+        window.joinScrim = (id) => {
+            currentScrimId = id;
+            openModal('joinModal');
+        };
+
+        window.confirmJoin = () => {
+            alert('Joined scrim successfully!');
+            closeModal('joinModal');
+        };
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(m => {
+            m.addEventListener('click', (e) => {
+                if(e.target === m) m.style.display = 'none';
+            });
+        });
+
+        loadScrims();
+    </script>
+</body>
+</html>
